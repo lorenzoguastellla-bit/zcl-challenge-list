@@ -104,8 +104,7 @@ async function loadPending() {
     evidencePath: p.evidence_path
   }));
 
-  updateStats();
-  renderAdmin();
+ updateStats();
 }
 
 function renderAll() {
