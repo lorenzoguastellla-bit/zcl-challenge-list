@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e14">
+  <meta name="description" content="ZCL — Zeriyns Challenge List. Community Geometry Dash challenge rankings.">
+  <title>ZCL — Zeriyns Challenge List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ZCL home">
+      <span class="brand-mark">Z</span><span class="brand-copy"><strong>ZCL</strong><small>ZER IYN'S CHALLENGE LIST</small></span>
+    </a>
+    <nav class="nav">
+      <button class="nav-link active" data-view="rankings">Rankings</button>
+      <button class="nav-link" data-view="records">Records</button>
+      <button class="nav-link" data-view="submit">Submit</button>
+      <button class="nav-link" data-view="about">About</button>
+    </nav>
+    <button class="admin-trigger" id="admin-open"><span class="status-dot"></span> Admin</button>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker"><span class="pulse"></span> COMMUNITY-DRIVEN CHALLENGE RANKINGS</div>
+      <h1>ZER IYN'S <span>CHALLENGE LIST</span></h1>
+      <p class="hero-sub">The grind doesn't stop here.</p>
+      <div class="hero-stats">
+        <div><strong id="stat-levels">0</strong><span>RANKED CHALLENGES</span></div>
+        <i></i><div><strong id="stat-records">0</strong><span>APPROVED RECORDS</span></div>
+        <i></i><div><strong id="stat-pending">0</strong><span>PENDING REVIEWS</span></div>
+      </div>
+    </section>
+
+    <section class="content-wrap">
+      <div class="view active" id="view-rankings">
+        <div class="section-heading">
+          <div><div class="eyebrow">THE CURRENT STANDINGS</div><h2>Challenge <span>Rankings</span></h2></div>
+          <div class="heading-actions"><span class="updated-label"><span class="tiny-dot"></span> COMMUNITY LIST</span></div>
+        </div>
+        <div class="toolbar">
+          <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search challenges, creators, or IDs..."></label>
+          <select id="sort-select" aria-label="Sort rankings"><option value="rank">List order</option><option value="name">Name A–Z</option><option value="creator">Creator A–Z</option></select>
+        </div>
+        <div class="table-head"><span>RANK</span><span>CHALLENGE</span><span>CREATOR</span><span>VERIFIER</span><span>DIFFICULTY</span></div>
+        <div id="challenge-list" class="challenge-list"></div>
+        <div class="empty-state hidden" id="empty-state"><div class="empty-icon">⌕</div><h3>No challenges found</h3><p>Try another search, or submit a challenge to ZCL.</p></div>
+        <div class="list-footer"><span>Showing <b id="showing-count">0</b> challenges</span><span>Rankings maintained by ZCL staff</span></div>
+      </div>
+
+      <div class="view" id="view-records">
+        <div class="section-heading"><div><div class="eyebrow">PLAYER ACHIEVEMENTS</div><h2>Verified <span>Records</span></h2></div></div>
+        <p class="section-description">Approved completions submitted by the community. New submissions appear after staff review.</p>
+        <div class="records-grid" id="records-list"></div>
+        <div class="empty-state" id="records-empty"><div class="empty-icon">◇</div><h3>No approved records yet</h3><p>Be the first to submit a completion.</p><button class="primary-btn" data-go="submit">Submit a record</button></div>
+      </div>
+
+      <div class="view" id="view-submit">
+        <div class="section-heading"><div><div class="eyebrow">CONTRIBUTE TO THE LIST</div><h2>Submit to <span>ZCL</span></h2></div></div>
+        <div class="submit-layout">
+          <div class="submit-card">
+            <div class="form-tabs"><button class="form-tab active" data-form="challenge">New challenge</button><button class="form-tab" data-form="record">Completion record</button></div>
+            <form id="challenge-form" class="submission-form">
+              <div class="form-intro"><h3>Submit a challenge</h3><p>Suggest a challenge for staff to review for placement on ZCL.</p></div>
+              <div class="field-row"><label>Challenge name<input name="name" required maxlength="70" placeholder="e.g. The Golden"></label><label>Creator<input name="creator" required maxlength="50" placeholder="Creator username"></label></div>
+              <div class="field-row"><label>Geometry Dash level ID<input name="levelId" required inputmode="numeric" placeholder="数字 / level ID"></label><label>Verifier<input name="verifier" maxlength="50" placeholder="Verifier username (optional)"></label></div>
+              <label>Video / proof URL<input name="proof" type="url" placeholder="https://youtube.com/..."></label>
+              <label>Additional notes<textarea name="notes" rows="3" maxlength="500" placeholder="Anything staff should know..."></textarea></label>
+              <button class="primary-btn full" type="submit">Send challenge submission <span>→</span></button>
+            </form>
+            <form id="record-form" class="submission-form hidden">
+              <div class="form-intro"><h3>Submit a completion</h3><p>Send your completion proof for a challenge already on the list.</p></div>
+              <label>Challenge<select name="challenge" id="record-challenge" required></select></label>
+              <div class="field-row"><label>Player username<input name="player" required maxlength="50" placeholder="Your GD username"></label><label>Progress (%)<input name="progress" required type="number" min="1" max="100" value="100"></label></div>
+              <label>Video / proof URL<input name="proof" required type="url" placeholder="https://youtube.com/..."></label>
+              <label>Additional notes<textarea name="notes" rows="3" maxlength="500" placeholder="Optional notes..."></textarea></label>
+              <button class="primary-btn full" type="submit">Send record submission <span>→</span></button>
+            </form>
+          </div>
+          <aside class="guidelines">
+            <div class="guideline-icon">✳</div><h3>Submission guidelines</h3>
+            <ul><li>Provide clear, unedited completion footage when required by staff.</li><li>Make sure the level ID and player name are correct.</li><li>Do not submit fake, spliced, or misleading evidence.</li><li>Staff may request additional proof before approval.</li><li>Submitting does not guarantee placement or record acceptance.</li></ul>
+            <div class="notice"><strong>Heads up</strong><p>This starter version stores submissions in this browser only. Connect a shared database before using it as a public community submission system.</p></div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="view" id="view-about">
+        <div class="section-heading"><div><div class="eyebrow">ABOUT THE PROJECT</div><h2>Built for the <span>grind.</span></h2></div></div>
+        <div class="about-card"><div class="about-emblem">ZCL</div><div><h3>Zeriyn's Challenge List</h3><p>ZCL is a community-driven Geometry Dash challenge ranking project. Its goal is to document difficult challenges, recognize player achievements, and give the community a clear place to follow the rankings.</p><p>Rankings and records are maintained by the list team. Challenge placements and record approvals should be based on the list's published rules and reviewed evidence.</p></div></div>
+        <div class="about-grid"><div><span>01</span><h3>Rankings</h3><p>A central leaderboard for accepted challenges.</p></div><div><span>02</span><h3>Community</h3><p>Players can contribute challenge and record submissions.</p></div><div><span>03</span><h3>Verification</h3><p>Staff review submissions before anything is published.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="footer-brand" href="#">ZCL<span>.</span></a><span>ZER IYN'S CHALLENGE LIST</span><span>NOT AFFILIATED WITH ROBTOP GAMES.</span></footer>
+
+  <div class="modal-backdrop hidden" id="detail-modal"><div class="modal detail-modal"><button class="modal-close" data-close>×</button><div id="detail-content"></div></div></div>
+  <div class="modal-backdrop hidden" id="admin-modal"><div class="modal admin-modal"><button class="modal-close" data-close>×</button><div class="eyebrow">LIST MANAGEMENT</div><h2>Admin <span>panel</span></h2><p class="muted">Demo moderation panel. Changes are saved in this browser only.</p><div class="admin-tabs"><button class="admin-tab active" data-admin="pending">Pending <b id="pending-badge">0</b></button><button class="admin-tab" data-admin="manage">Manage list</button></div><div id="admin-content"></div></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
